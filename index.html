@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BerryFresh | Frutas Orgânicas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== VARIÁVEIS & RESET ===== */
+        :root {
+            --morango: #FC5C65;
+            --blueberry: #4B7BFF;
+            --dark: #1A1A1A;
+            --light: #F8F8F8;
+            --white: #FFFFFF;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ===== ANIMAÇÕES ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from { 
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to { 
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        /* ===== SEÇÃO 1: HERO (VIDEO + ANIMAÇÃO) ===== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(28, 28, 28, 0.3), rgba(28, 28, 28, 0.3));
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out forwards 0.5s;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--morango), white);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 1s ease-out forwards 1s;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            color: white;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 1s ease-out forwards 1.2s;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 1s ease-out forwards 1.4s;
+        }
+
+        .primary-btn {
+            background: linear-gradient(45deg, var(--morango), white);
+            color: white;
+            box-shadow: 0 5px 20px rgba(#FC5C65);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(#FC5C65);
+        }
+
+        /* ===== SEÇÃO 2: BENEFÍCIOS ===== */
+        .benefits {
+            background: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, var(--morango), var(--blueberry));
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .benefit-card:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+        .benefit-card:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        .benefit-card:nth-child(3) {
+            animation-delay: 0.7s;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(45deg, var(--morango), white);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .berry-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .strawberry-bg {
+            background: rgba(252,92,101,0.1);
+        }
+
+        .blueberry-bg {
+            background: rgba(75,123,255,0.1);
+        }
+
+        .berry-icon i {
+            font-size: 2rem;
+        }
+
+        .strawberry-color {
+            color: var(--morango);
+        }
+
+        .blueberry-color {
+            color: var(--blueberry);
+        }
+
+        /* ===== NOVA SEÇÃO: FRUIT CARDS ===== */
+        .fruit-cards {
+            background: white;
+        }
+
+        .fruit-cards-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .fruit-card {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .fruit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .fruit-card-header {
+            padding: 1.5rem;
+            background: linear-gradient(45deg, var(--morango), white);
+            color: white;
+            text-align: center;
+        }
+
+        .fruit-card-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .fruit-card-body {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .fruit-card-body p {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* ===== SEÇÃO 3: NOSSAS FRUTAS (PARALLAX) ===== */
+        .fruit-showcase {
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            background: url('imagem001.jpg') fixed;
+            background-size: cover;
+            position: relative;
+        }
+
+        .showcase-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+
+        .showcase-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 600px;
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: slideUp 1s ease-out forwards 0.5s;
+        }
+
+        .showcase-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .showcase-content p {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        /* ===== SEÇÃO 4: RECEITAS ===== */
+        .recipes {
+            background: white;
+        }
+
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-auto-rows: minmax(200px, auto);
+            gap: 1.5rem;
+        }
+
+        .recipe-card {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .recipe-card:nth-child(1) {
+            animation-delay: 0.3s;
+            grid-row: span 2;
+        }
+        .recipe-card:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        .recipe-card:nth-child(3) {
+            animation-delay: 0.7s;
+        }
+        .recipe-card:nth-child(4) {
+            animation-delay: 0.9s;
+            grid-column: span 2;
+        }
+
+        .recipe-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .recipe-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .recipe-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+        }
+
+        /* ===== SEÇÃO 5: ASSINATURAS ===== */
+        .subscription {
+            background: linear-gradient(135deg, var(--morango), white);
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            border-radius: 15px;
+            margin: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subscription::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .subscription h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subscription p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subscription-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subscription-form input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 1rem;
+        }
+
+        .subscription-form button {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0 50px 50px 0;
+            background: var(--dark);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .subscription-form button:hover {
+            background: black;
+        }
+
+        /* ===== SEÇÃO 6: NOSSA HISTÓRIA ===== */
+        .history {
+            background: var(--light);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--morango), white);
+        }
+
+        .timeline-item {
+            padding: 2rem;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.5s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.7s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.9s; }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -10px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 10px solid white;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: -10px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid white;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -8px;
+            background: var(--morango);
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -8px;
+            background: white;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--morango);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--morango);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 0;
+                text-align: left !important;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -10px;
+                border-right: 10px solid white;
+                border-left: none;
+            }
+            
+            .timeline-dot {
+                left: 12px !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .masonry-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .recipe-card:nth-child(4) {
+                grid-column: span 1;
+            }
+            
+            .subscription-form {
+                flex-direction: column;
+            }
+            
+            .subscription-form input,
+            .subscription-form button {
+                border-radius: 50px;
+            }
+            
+            .subscription-form button {
+                margin-top: 1rem;
+            }
+
+            .fruit-cards-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== SEÇÃO 1: HERO ===== -->
+    <section class="hero">
+        <video autoplay muted loop class="hero-video">
+            <source src="videohero.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Frutas Frescas Direto do Produtor</h1>
+                <p>Morangos e blueberries orgânicos colhidos no ponto perfeito e entregues na sua casa.</p>
+                <a href="#subscription" class="cta-button primary-btn">Assine Agora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SEÇÃO 2: BENEFÍCIOS ===== -->
+    <section class="benefits">
+        <div class="container">
+            <div class="section-title">
+                <h2>Benefícios das Nossas Frutas</h2>
+                <p>Descubra por que nossas frutas orgânicas são superalimentos naturais</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="berry-icon strawberry-bg">
+                        <i class="fas fa-heart strawberry-color"></i>
+                    </div>
+                    <h3>Saúde Cardíaca</h3>
+                    <p>Morangos são ricos em antioxidantes que melhoram a saúde cardiovascular e reduzem inflamações.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="berry-icon blueberry-bg">
+                        <i class="fas fa-brain blueberry-color"></i>
+                    </div>
+                    <h3>Melhora Cognitiva</h3>
+                    <p>Blueberries melhoram a memória e função cerebral graças aos seus flavonoides.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="berry-icon strawberry-bg">
+                        <i class="fas fa-bolt strawberry-color"></i>
+                    </div>
+                    <h3>Imunidade</h3>
+                    <p>Uma porção de morangos tem mais vitamina C que uma laranja, fortalecendo sua imunidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NOVA SEÇÃO: FRUIT CARDS ===== -->
+    <section class="fruit-cards">
+        <div class="container">
+            <div class="section-title">
+                <h2>Informações Nutricionais</h2>
+                <p>Conheça os benefícios de cada fruta</p>
+            </div>
+            <div class="fruit-cards-container">
+                <div class="fruit-card">
+                    <div class="fruit-card-header" style="background: #FFA500;">
+                        <h3>Laranja</h3>
+                    </div>
+                    <div class="fruit-card-body">
+                        <p>Calorias: cerca de 38 kcal 
+                      Dose média (140 g): aproximadamente 69 kcal, 17,6 g de carboidratos, 1,3 g de proteína, 0,21 g de gordura</p>
+                    </div>
+                </div>
+                <div class="fruit-card">
+                    <div class="fruit-card-header" style="background: #FFD700;">
+                        <h3>Banana</h3>
+                    </div>
+                    <div class="fruit-card-body">
+                        <p>Calorias: cerca de 89 kcal 
+Macronutrientes: aproximadamente 23 % carboidratos, 1 % proteína, e gordura negligível 
+Comparando com morango: a banana tem ~22,8 g de carboidratos por 100 g versus ~7,7 g nos morangos, e contém ~12,2 g de açúcar contra ~4,9 g nos morangos</p>
+                    </div>
+                </div>
+                <div class="fruit-card">
+                    <div class="fruit-card-header" style="background: #FC5C65;">
+                        <h3>Maçã</h3>
+                    </div>
+                    <div class="fruit-card-body">
+                        <p>Calorias: cerca de 49 kcal Carboidratos: aproximadamente 11,8 g Proteína: em torno de 0,35 g Gordura: cerca de 0,1 g</p>
+                    </div>
+                </div>
+                <div class="fruit-card">
+                    <div class="fruit-card-header" style="background: #FF6B6B;">
+                        <h3>Morango</h3>
+                    </div>
+                    <div class="fruit-card-body">
+                        <p>Calorias: aproximadamente 32–34 kcal Carboidratos: cerca de 7,7 g (incluindo ~4,9 g de açúcar) Fibra: aproximadamente 2 g</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SEÇÃO 3: NOSSAS FRUTAS ===== -->
+    <section class="fruit-showcase">
+        <div class="showcase-overlay"></div>
+        <div class="container">
+            <div class="showcase-content">
+                <h2>Do Campo Para Sua Mesa</h2>
+                <p>Nossas frutas são colhidas manualmente no momento perfeito de maturação e entregues em 24h para garantir máxima qualidade.</p>
+                <a href="#" class="cta-button primary-btn">Conheça Nossos Fazendeiros</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SEÇÃO 4: RECEITAS ===== -->
+    <section class="recipes">
+        <div class="container">
+            <div class="section-title">
+                <h2>Receitas com Nossas Frutas</h2>
+                <p>Inspiração para aproveitar suas frutas frescas</p>
+            </div>
+            <div class="masonry-grid">
+                <div class="recipe-card">
+                    <img src="salada002.jpg" alt="Smoothie Bowl">
+                    <div class="recipe-overlay">
+                        <h3>Smoothie Bowl Energético</h3>
+                        <p>Mistura de morangos, blueberries, banana e leite de amêndoas</p>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <img src="salada001.jpg" alt="Salada de Frutas">
+                    <div class="recipe-overlay">
+                        <h3>Salada de Frutas Premium</h3>
+                        <p>Mix de folhas verdes com frutas frescas, queijo de cabra e glaze balsâmico</p>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <img src="salada004.jpg" alt="Sobremesa">
+                    <div class="recipe-overlay">
+                        <h3>Parfait de Frutas</h3>
+                        <p>Camadas de iogurte grego, granola e frutas frescas</p>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <img src="salada003.jpg" alt="Geléia">
+                    <div class="recipe-overlay">
+                        <h3>Geléia Caseira</h3>
+                        <p>Geléia natural de frutas sem adição de açúcar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SEÇÃO 5: ASSINATURAS ===== -->
+    <div class="container">
+        <section class="subscription" id="subscription">
+            <h2>Assine Nosso Clube de Frutas</h2>
+            <p>Receba frutas orgânicas frescas toda semana. Pause ou cancele quando quiser.</p>
+            <form class="subscription-form">
+                <input type="email" placeholder="Digite seu e-mail">
+                <button type="submit">Assinar</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- ===== SEÇÃO 6: NOSSA HISTÓRIA ===== -->
+    <section class="history">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossa Jornada</h2>
+                <p>Conheça a história por trás da nossa paixão por frutas</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Nossas Origens</h3>
+                        <p>Começamos como uma pequena fazenda familiar em 2010, cultivando morangos sem agrotóxicos.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Primeiras Colheitas</h3>
+                        <p>Em 2015, expandimos para blueberries e começamos a entregar diretamente aos consumidores.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Certificação Orgânica</h3>
+                        <p>Em 2018, obtivemos a certificação orgânica oficial para todas as nossas plantações.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Expansão</h3>
+                        <p>Hoje atendemos mais de 5.000 famílias com nosso serviço de assinatura de frutas frescas.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>BerryFresh</h3>
+                    <p>Delivery de frutas orgânicas direto do produtor</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Produtos</h3>
+                    <ul>
+                        <li><a href="#">Morangos</a></li>
+                        <li><a href="#">Blueberries</a></li>
+                        <li><a href="#">Mix de Frutas</a></li>
+                        <li><a href="#">Geléias Orgânicas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Informações</h3>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Sustentabilidade</a></li>
+                        <li><a href="#">Áreas de Entrega</a></li>
+                        <li><a href="#">Perguntas Frequentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li><a href="tel:+551199999999">(11) 9999-9999</a></li>
+                        <li><a href="mailto:contato@berryfresh.com.br">contato@berryfresh.com.br</a></li>
+                        <li>Rua das Frutas, 123 - São Paulo/SP</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 BerryFresh. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Efeito Parallax no Hero Video
+        window.addEventListener('scroll', function() {
+            const scrollPosition = window.pageYOffset;
+            const heroVideo = document.querySelector('.hero-video');
+            heroVideo.style.transform = 'translateY(' + scrollPosition * 0.5 + 'px)';
+        });
+
+        // Animação ao Scroll
+        const animateOnScroll = function() {
+            const elements = document.querySelectorAll('.benefit-card, .recipe-card, .timeline-item, .fruit-card');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+                
+                if(elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>
